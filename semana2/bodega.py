@@ -8,7 +8,15 @@ bodega = [
 ]
 
 total = 0
+producto_menor = "";
+precio = 99999999999;
+
 for i in range(len(bodega)):
     total += bodega[i]["precio"] * bodega[i]["stock"]
 
+    if bodega[i]["precio"] < precio:
+        precio = bodega[i]["precio"]
+        producto_menor = bodega[i]["producto"]
+
 print("El valor total de la bodega es: $" + str(total))
+print("El producto con el precio menor es: " + producto_menor)

@@ -8,8 +8,16 @@ const bodega = [
 ];
 
 var total = 0;
+var producto_menor = "";
+var precio = 99999999999;
 for (var i = 0; i < bodega.length; i++) {
     total += bodega[i].precio * bodega[i].stock;
+
+    if (bodega[i].precio < precio) {
+        precio = bodega[i].precio;
+        producto_menor = bodega[i].producto;
+    }
 }
 
 console.log("El valor total de la bodega es: $" + total);
+console.log("El producto con el precio menor es: " + producto_menor);

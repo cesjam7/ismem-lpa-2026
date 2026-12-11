@@ -8,8 +8,17 @@ $bodega = [
     ["producto" => "Queso", "precio" => 18, "stock" => 4]
 ];
 $total = 0;
+$producto_menor = "";
+$precio = 99999999999;
 for ($i = 0; $i < count($bodega); $i++) {
     $total += $bodega[$i]["precio"] * $bodega[$i]["stock"];
+
+    if ($bodega[$i]["precio"] < $precio) {
+        $producto_menor = $bodega[$i]["producto"];
+        $precio = $bodega[$i]["precio"];
+    }
 }
 
 echo "El valor total de la bodega es: $" . $total;
+echo "\n";
+echo "El producto con el precio menor es: " . $producto_menor;
